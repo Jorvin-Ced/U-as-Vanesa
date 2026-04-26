@@ -9,92 +9,86 @@
 
     <style>
         :root {
-            --gold: #bd9354;
-            --dark-gold: #8d6e3e;
-            --soft-pink: #fff5f6;
-            --white: #ffffff;
-            --text: #1a1a1a;
+            /* Paleta de colores Premium */
+            --oro-prestige: #cfa86e; /* Un dorado más vibrante */
+            --bronce-oscuro: #917245;
+            --rosa-satinado: #fff0f2; /* Fondo con más color */
+            --blanco-puro: #ffffff;
+            --negro-editorial: #121212;
         }
 
         * { box-sizing: border-box; }
 
         body {
             margin: 0;
-            background: var(--soft-pink);
-            color: var(--text);
+            background: var(--rosa-satinado);
+            color: var(--negro-editorial);
             font-family: 'Montserrat', sans-serif;
             line-height: 1.6;
-        }
-
-        /* Fondo Decorativo */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 0%, transparent 50%),
-                        radial-gradient(circle at 90% 80%, rgba(189, 147, 84, 0.05) 0%, transparent 50%);
-            z-index: -1;
+            background-image: linear-gradient(135deg, #fff0f2 0%, #fffbfb 100%);
         }
 
         header {
-            padding: 100px 20px 60px;
+            padding: 90px 20px 50px;
             text-align: center;
-            background: var(--white);
-            clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            background: var(--blanco-puro);
+            border-bottom: 2px solid var(--oro-prestige);
+            box-shadow: 0 5px 20px rgba(207, 168, 110, 0.1);
         }
 
         h1 {
             font-family: 'Bodoni Moda', serif;
-            font-size: clamp(3rem, 10vw, 5rem);
+            font-size: clamp(3.5rem, 12vw, 5.5rem);
             font-weight: 400;
             margin: 0;
-            letter-spacing: 15px;
+            letter-spacing: 18px;
             text-transform: uppercase;
-            color: var(--text);
-            animation: fadeInDown 1.2s ease;
+            background: linear-gradient(to right, #444, var(--oro-prestige), #444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1.5s ease;
         }
 
         .subtitle {
-            font-size: 0.8rem;
-            letter-spacing: 6px;
+            font-size: 0.85rem;
+            letter-spacing: 7px;
             text-transform: uppercase;
-            color: var(--gold);
+            color: var(--bronce-oscuro);
             margin-top: 15px;
             font-weight: 600;
         }
 
         .container {
             max-width: 1200px;
-            margin: 80px auto;
+            margin: 70px auto 100px;
             padding: 0 25px;
         }
 
-        /* Grid de lujo */
+        /* Grid elegante de 5 fotos */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 50px;
+            gap: 40px;
         }
 
         .card {
-            background: var(--white);
-            border-radius: 0; /* Estilo editorial */
-            position: relative;
+            background: var(--blanco-puro);
+            border-radius: 4px;
             overflow: hidden;
-            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
-            border-bottom: 3px solid transparent;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(207, 168, 110, 0.15);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
         }
 
         .card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
-            border-bottom: 3px solid var(--gold);
+            transform: translateY(-10px);
+            border-color: var(--oro-prestige);
+            box-shadow: 0 15px 35px rgba(207, 168, 110, 0.2);
         }
 
         .img-box {
             width: 100%;
-            height: 450px;
+            height: 420px;
             overflow: hidden;
         }
 
@@ -102,82 +96,90 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 1.5s ease;
-            filter: grayscale(20%);
+            transition: transform 1s ease;
         }
 
         .card:hover img {
-            transform: scale(1.08);
-            filter: grayscale(0%);
+            transform: scale(1.06);
         }
 
         .card-info {
-            padding: 30px 15px;
+            padding: 25px 20px;
             text-align: center;
+            background: linear-gradient(to bottom, #fff, #fffafb);
         }
 
         .card-info h3 {
             font-family: 'Bodoni Moda', serif;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             margin: 0 0 10px;
             font-weight: 400;
+            color: #333;
         }
 
-        .price {
-            font-size: 1.2rem;
-            color: var(--gold);
-            font-weight: 400;
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        /* Botón WhatsApp Minimalista */
+        /* Mensaje de Cita Profesional */
         .cta-container {
             text-align: center;
             margin: 100px 0;
+            padding: 40px;
+            background: var(--blanco-puro);
+            border-radius: 8px;
+            border: 1px solid rgba(207, 168, 110, 0.2);
+            box-shadow: 0 10px 30px rgba(207, 168, 110, 0.05);
+        }
+
+        .booking-text {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
         }
 
         .btn-booking {
-            padding: 20px 50px;
-            background: var(--text);
-            color: var(--white);
+            display: inline-block;
+            padding: 18px 45px;
+            background: var(--oro-prestige);
+            color: var(--blanco-puro);
             text-decoration: none;
             letter-spacing: 3px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             text-transform: uppercase;
-            transition: all 0.4s;
-            display: inline-block;
-            border: 1px solid var(--text);
+            font-weight: 600;
+            transition: all 0.3s;
+            border-radius: 2px;
+            border: 2px solid var(--oro-prestige);
         }
 
         .btn-booking:hover {
             background: transparent;
-            color: var(--text);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            color: var(--oro-prestige);
+            transform: scale(1.03);
         }
 
         footer {
-            padding: 60px 20px;
+            padding: 70px 20px;
             text-align: center;
-            background: #fdfdfd;
-            border-top: 1px solid #eee;
+            background: #fcfcfc;
+            border-top: 1px solid rgba(207, 168, 110, 0.1);
         }
 
         .footer-logo {
             font-family: 'Bodoni Moda', serif;
-            font-size: 2rem;
-            color: var(--gold);
+            font-size: 2.2rem;
+            color: var(--oro-prestige);
+            letter-spacing: 5px;
+            text-transform: uppercase;
             margin-bottom: 10px;
         }
 
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         @media (max-width: 768px) {
-            h1 { font-size: 3.5rem; letter-spacing: 8px; }
-            .img-box { height: 350px; }
+            h1 { font-size: 3.5rem; letter-spacing: 10px; }
+            .img-box { height: 320px; }
         }
     </style>
 </head>
@@ -194,15 +196,6 @@
                 <div class="img-box"><img src="Uñas.jpg" alt="Vanesa Nails"></div>
                 <div class="card-info">
                     <h3>Acrílicas Esculpidas</h3>
-                    <span class="price">Q75.00</span>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="img-box"><img src="Uñas2.jpg" alt="Vanesa Nails"></div>
-                <div class="card-info">
-                    <h3>Gelish Premium</h3>
-                    <span class="price">Q75.00</span>
                 </div>
             </div>
 
@@ -210,7 +203,6 @@
                 <div class="img-box"><img src="Uñas3.jpg" alt="Vanesa Nails"></div>
                 <div class="card-info">
                     <h3>Diseño a Mano Alzada</h3>
-                    <span class="price">Q75.00</span>
                 </div>
             </div>
 
@@ -218,7 +210,6 @@
                 <div class="img-box"><img src="Uñas4.jpg" alt="Vanesa Nails"></div>
                 <div class="card-info">
                     <h3>Manicura Rusa</h3>
-                    <span class="price">Q75.00</span>
                 </div>
             </div>
 
@@ -226,7 +217,6 @@
                 <div class="img-box"><img src="Uñas5.jpg" alt="Vanesa Nails"></div>
                 <div class="card-info">
                     <h3>Efectos Chrome</h3>
-                    <span class="price">Q75.00</span>
                 </div>
             </div>
 
@@ -234,22 +224,22 @@
                 <div class="img-box"><img src="Uñas6.jpg" alt="Vanesa Nails"></div>
                 <div class="card-info">
                     <h3>Tratamiento Spa</h3>
-                    <span class="price">Q75.00</span>
                 </div>
             </div>
         </div>
 
         <div class="cta-container">
+            <p class="booking-text">Eleva tu estilo con una atención exclusiva y personalizada.</p>
             <a href="https://wa.me/502XXXXXXXX" class="btn-booking" target="_blank">
-                Agendar Experiencia
+                Solicitar Cita Prestige
             </a>
         </div>
     </div>
 
     <footer>
         <div class="footer-logo">Vanesa</div>
-        <p style="font-size: 0.7rem; letter-spacing: 2px; color: #999;">QUETZALTENANGO • GUATEMALA</p>
-        <p style="margin-top: 40px; font-size: 0.6rem; color: #ccc;">© 2026 • Creado por Jorvin Escobar</p>
+        <p style="font-size: 0.75rem; letter-spacing: 2px; color: #777;">QUETZALTENANGO • GUATEMALA</p>
+        <p style="margin-top: 45px; font-size: 0.65rem; color: #bbb;">© 2026 • Creado por Jorvin Escobar</p>
     </footer>
 
 </body>
