@@ -3,183 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vanesa | Nails & Art Studio</title>
+    <title>Vanesa | Nails Studio</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            /* Paleta de colores Premium */
-            --oro-prestige: #cfa86e; /* Un dorado más vibrante */
-            --bronce-oscuro: #917245;
-            --rosa-satinado: #fff0f2; /* Fondo con más color */
-            --blanco-puro: #ffffff;
-            --negro-editorial: #121212;
+            --oro: #cfa86e;
+            --rosa-fondo: #fff5f6;
+            --negro: #1a1a1a;
         }
-
-        * { box-sizing: border-box; }
 
         body {
             margin: 0;
-            background: var(--rosa-satinado);
-            color: var(--negro-editorial);
+            background: var(--rosa-fondo);
             font-family: 'Montserrat', sans-serif;
-            line-height: 1.6;
-            background-image: linear-gradient(135deg, #fff0f2 0%, #fffbfb 100%);
+            color: var(--negro);
+            text-align: center;
         }
 
         header {
-            padding: 90px 20px 50px;
-            text-align: center;
-            background: var(--blanco-puro);
-            border-bottom: 2px solid var(--oro-prestige);
-            box-shadow: 0 5px 20px rgba(207, 168, 110, 0.1);
+            background: white;
+            padding: 60px 20px;
+            border-bottom: 3px solid var(--oro);
         }
 
         h1 {
             font-family: 'Bodoni Moda', serif;
-            font-size: clamp(3.5rem, 12vw, 5.5rem);
-            font-weight: 400;
+            font-size: 4rem;
             margin: 0;
-            letter-spacing: 18px;
+            letter-spacing: 10px;
             text-transform: uppercase;
-            background: linear-gradient(to right, #444, var(--oro-prestige), #444);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: fadeIn 1.5s ease;
-        }
-
-        .subtitle {
-            font-size: 0.85rem;
-            letter-spacing: 7px;
-            text-transform: uppercase;
-            color: var(--bronce-oscuro);
-            margin-top: 15px;
-            font-weight: 600;
         }
 
         .container {
-            max-width: 1200px;
-            margin: 70px auto 100px;
-            padding: 0 25px;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
         }
 
-        /* Grid elegante de 5 fotos */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
 
         .card {
-            background: var(--blanco-puro);
-            border-radius: 4px;
+            background: white;
+            border-radius: 10px;
             overflow: hidden;
-            transition: all 0.5s ease;
-            border: 1px solid rgba(207, 168, 110, 0.15);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: var(--oro-prestige);
-            box-shadow: 0 15px 35px rgba(207, 168, 110, 0.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
         }
 
         .img-box {
             width: 100%;
-            height: 420px;
-            overflow: hidden;
+            height: 350px;
         }
 
         .card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 1s ease;
-        }
-
-        .card:hover img {
-            transform: scale(1.06);
         }
 
         .card-info {
-            padding: 25px 20px;
-            text-align: center;
-            background: linear-gradient(to bottom, #fff, #fffafb);
+            padding: 20px;
         }
 
         .card-info h3 {
             font-family: 'Bodoni Moda', serif;
-            font-size: 1.4rem;
-            margin: 0 0 10px;
-            font-weight: 400;
-            color: #333;
+            font-size: 1.5rem;
+            margin: 0;
         }
 
-        /* Mensaje de Cita Profesional */
-        .cta-container {
-            text-align: center;
-            margin: 100px 0;
-            padding: 40px;
-            background: var(--blanco-puro);
-            border-radius: 8px;
-            border: 1px solid rgba(207, 168, 110, 0.2);
-            box-shadow: 0 10px 30px rgba(207, 168, 110, 0.05);
-        }
-
-        .booking-text {
-            font-size: 1.1rem;
-            color: #666;
-            margin-bottom: 25px;
-            letter-spacing: 1px;
-        }
-
-        .btn-booking {
-            display: inline-block;
-            padding: 18px 45px;
-            background: var(--oro-prestige);
-            color: var(--blanco-puro);
-            text-decoration: none;
-            letter-spacing: 3px;
-            font-size: 0.95rem;
-            text-transform: uppercase;
+        .price {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--oro);
             font-weight: 600;
-            transition: all 0.3s;
-            border-radius: 2px;
-            border: 2px solid var(--oro-prestige);
+            margin: 10px 0;
         }
 
-        .btn-booking:hover {
-            background: transparent;
-            color: var(--oro-prestige);
-            transform: scale(1.03);
+        /* Botón de WhatsApp con tu número */
+        .btn-whatsapp {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 60px 0;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
         }
 
         footer {
-            padding: 70px 20px;
-            text-align: center;
-            background: #fcfcfc;
-            border-top: 1px solid rgba(207, 168, 110, 0.1);
-        }
-
-        .footer-logo {
-            font-family: 'Bodoni Moda', serif;
-            font-size: 2.2rem;
-            color: var(--oro-prestige);
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 3.5rem; letter-spacing: 10px; }
-            .img-box { height: 320px; }
+            padding: 40px;
+            color: #888;
+            font-size: 0.9rem;
         }
     </style>
 </head>
@@ -187,59 +110,45 @@
 
     <header>
         <h1>Vanesa</h1>
-        <p class="subtitle">Nails & Art Studio</p>
+        <p style="letter-spacing: 5px; color: var(--oro);">NAILS STUDIO</p>
     </header>
 
     <div class="container">
         <div class="grid">
             <div class="card">
-                <div class="img-box"><img src="Uñas.jpg" alt="Vanesa Nails"></div>
+                <div class="img-box"><img src="Uñas.jpg" alt="Acrílicas"></div>
                 <div class="card-info">
-                    <h3>Acrílicas Esculpidas</h3>
+                    <h3>Uñas Acrílicas</h3>
+                    <span class="price">Q75.00</span>
                 </div>
             </div>
 
             <div class="card">
-                <div class="img-box"><img src="Uñas3.jpg" alt="Vanesa Nails"></div>
+                <div class="img-box"><img src="Uñas3.jpg" alt="Gelish"></div>
                 <div class="card-info">
-                    <h3>Diseño a Mano Alzada</h3>
+                    <h3>Aplicación de Gelish</h3>
+                    <span class="price">Q75.00</span>
                 </div>
             </div>
 
             <div class="card">
-                <div class="img-box"><img src="Uñas4.jpg" alt="Vanesa Nails"></div>
+                <div class="img-box"><img src="Uñas4.jpg" alt="Retiro"></div>
                 <div class="card-info">
-                    <h3>Manicura Rusa</h3>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="img-box"><img src="Uñas5.jpg" alt="Vanesa Nails"></div>
-                <div class="card-info">
-                    <h3>Efectos Chrome</h3>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="img-box"><img src="Uñas6.jpg" alt="Vanesa Nails"></div>
-                <div class="card-info">
-                    <h3>Tratamiento Spa</h3>
+                    <h3>Retiro de Uñas</h3>
+                    <span class="price">Q75.00</span>
                 </div>
             </div>
         </div>
 
-        <div class="cta-container">
-            <p class="booking-text">Eleva tu estilo con una atención exclusiva y personalizada.</p>
-            <a href="https://wa.me/502XXXXXXXX" class="btn-booking" target="_blank">
-                Solicitar Cita Prestige
-            </a>
-        </div>
+        <a href="https://wa.me/50247810332" class="btn-whatsapp" target="_blank">
+            RESERVAR CITA: 4781-0332
+        </a>
     </div>
 
     <footer>
-        <div class="footer-logo">Vanesa</div>
-        <p style="font-size: 0.75rem; letter-spacing: 2px; color: #777;">QUETZALTENANGO • GUATEMALA</p>
-        <p style="margin-top: 45px; font-size: 0.65rem; color: #bbb;">© 2026 • Creado por Jorvin Escobar</p>
+        <p>Atención en el parqueo de nuestra casa</p>
+        <p>Quetzaltenango, Guatemala</p>
+        <p style="margin-top: 20px; font-size: 0.7rem;">© 2026 • Creado por Jorvin Escobar</p>
     </footer>
 
 </body>
