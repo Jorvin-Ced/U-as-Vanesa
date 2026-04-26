@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saida Vanesa | Nails Studio</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
     <style>
         body {
@@ -22,93 +22,80 @@
             text-align: center;
         }
 
-        /* Encabezado */
         header {
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
 
         h1 {
             font-family: 'Playfair Display', serif;
-            color: #c2185b;
             font-size: 3rem;
-            margin: 0;
+            color: #d4a373;
+            margin-bottom: 10px;
         }
 
         .subtitle {
-            font-style: italic;
-            color: #94a3b8;
-            letter-spacing: 3px;
+            font-size: 1.2rem;
+            color: #888;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            font-size: 0.9rem;
         }
 
-        /* Galería de 6 fotos con tus nombres de archivo corregidos */
-        .grid-uñas {
+        .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin: 40px 0;
+            gap: 30px;
+            margin-top: 40px;
         }
 
         .card {
             background: white;
-            border-radius: 20px;
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            transition: 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0,0.05);
+            transition: transform 0.3s ease;
         }
 
         .card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(194, 24, 91, 0.15);
         }
 
         .card img {
             width: 100%;
-            height: 350px;
+            height: 300px;
             object-fit: cover;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-info h3 {
+            margin: 0;
+            color: #555;
+        }
+
+        .price {
             display: block;
-        }
-
-        /* Sección del Botón de Cita */
-        .cta-section {
-            background-color: #fff;
-            padding: 40px;
-            border-radius: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-            margin-top: 20px;
-        }
-
-        .precio {
-            font-size: 1.8rem;
-            color: #4ade80;
+            font-size: 1.5rem;
+            color: #d4a373;
             font-weight: 600;
-            margin-bottom: 10px;
+            margin: 10px 0;
         }
 
         .btn-whatsapp {
             display: inline-block;
-            background-color: #25d366;
+            background: #25d366;
             color: white;
-            padding: 18px 45px;
+            padding: 12px 25px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 1.1rem;
-            transition: 0.3s;
-            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
-            margin-top: 15px;
+            margin-top: 40px;
+            transition: background 0.3s;
         }
 
         .btn-whatsapp:hover {
-            background-color: #128c7e;
-            transform: scale(1.05);
-        }
-
-        .footer {
-            margin-top: 60px;
-            font-size: 0.8rem;
-            color: #94a3b8;
+            background: #128c7e;
         }
     </style>
 </head>
@@ -116,32 +103,42 @@
 
     <div class="container">
         <header>
-            <p class="subtitle">Bienvenida a</p>
             <h1>Saida Vanesa</h1>
-            <p style="color: #64748b;">Nails Studio & Art</p>
+            <p class="subtitle">Nails Studio & Art</p>
         </header>
 
-        <div class="grid-uñas">
-            <div class="card"><img src="Uñas.jpg" alt="Diseño 1"></div>
-            <div class="card"><img src="Unas2.jpg" alt="Diseño 2"></div>
-            <div class="card"><img src="Uñas3.jpg" alt="Diseño 3"></div>
-            <div class="card"><img src="Uñas4.jpg" alt="Diseño 4"></div>
-            <div class="card"><img src="Uñas5.jpg" alt="Diseño 5"></div>
-            <div class="card"><img src="Uñas6.jpg" alt="Diseño 6"></div>
+        <div class="grid">
+            <div class="card">
+                <img src="Uñas.jpg" alt="Uñas Gelish">
+                <div class="card-info">
+                    <h3>Uñas Gelish</h3>
+                    <span class="price">Q75.00</span>
+                    <p>Color duradero y brillo impecable.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Uñas2.jpg" alt="Uñas Acrílicas">
+                <div class="card-info">
+                    <h3>Uñas Acrílicas</h3>
+                    <span class="price">Q75.00</span>
+                    <p>Diseños personalizados y resistentes.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Uñas3.jpg" alt="Diseño Especial">
+                <div class="card-info">
+                    <h3>Diseño Especial</h3>
+                    <span class="price">Q75.00</span>
+                    <p>Arte detallado para tus manos.</p>
+                </div>
+            </div>
         </div>
 
-        <div class="cta-section">
-            <div class="precio">Sets desde Q50</div>
-            <p>¿Lista para lucir unas manos increíbles?</p>
-            <a href="https://wa.me/50248989654?text=Hola%20Saida%20Vanesa,%20vi%20tu%20página%20y%20me%20gustaría%20agendar%20una%20cita" 
-               class="btn-whatsapp" target="_blank">
-                💬 Agendar Cita con Saida Vanesa
-            </a>
-        </div>
-
-        <div class="footer">
-            <p>Diseño Web por Jorvin | © 2026</p>
-        </div>
+        <a href="https://wa.me/50247810332" class="btn-whatsapp" target="_blank">
+            RESERVAR CITA POR WHATSAPP
+        </a>
     </div>
 
 </body>
